@@ -1,0 +1,8 @@
+{
+  "name": "QuickDrop Local",
+  "short_name": "QuickDrop",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#111827"
+}
