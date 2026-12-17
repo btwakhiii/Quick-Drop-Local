@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickDrop Local</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>QuickDrop Local</h1>
+    <nav class="tabs">
+      <button type="button" class="active" onclick="showTab('shopTab')">Shop</button>
+      <button type="button" onclick="showTab('trackTab')">Track</button>
+      <button type="button" onclick="showTab('adminTab')">Admin</button>
+    </nav>
+    <div class="cart-bar">
+      <span id="cartSummary">0 items | ₹0</span>
+      <button type="button" onclick="showTab('checkoutTab')">Checkout</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="shopTab" class="tab-content active">
+      <h2>Products</h2>
+      <div id="productList" class="grid"></div>
+    </section>
+
+    <section id="checkoutTab" class="tab-content">
+      <h2>Complete Your Order</h2>
+      <form id="orderForm">
+        <input type="text" id="custName" placeholder="Full Name" required />
+        <input type="tel" id="custPhone" placeholder="Phone Number" required />
+        <textarea id="custAddress" placeholder="Full Delivery Address" required></textarea>
+        <select id="paymentMethod">
+          <option value="COD">Cash on Delivery (COD)</option>
+        </select>
+        <div class="form-actions">
+          <button type="button" onclick="showTab('shopTab')">Cancel</button>
+          <button type="submit">Place Order</button>
+        </div>
+      </form>
+      <p id="orderMessage"></p>
+    </section>
+
+    <section id="trackTab" class="tab-content">
+      <h2>Track Your Order</h2>
+      <div class="row">
+        <input type="tel" id="trackPhone" placeholder="Enter your phone number" />
+        <button type="button" id="findOrdersBtn">Find Orders</button>
+      </div>
+      <div id="trackResults"></div>
+    </section>
+
+    <section id="adminTab" class="tab-content">
+      <h2>Admin Login</h2>
+      <div id="adminLoginBox" class="row">
+        <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" />
+        <button type="button" id="adminLoginBtn">Login</button>
+      </div>
+
+      <div id="adminDashboard" style="display: none;">
+        <h3>Add New Product</h3>
+        <form id="addProductForm">
+          <input type="text" id="prodName" placeholder="Product Name" required />
+          <input type="number" id="prodPrice" placeholder="Price (₹)" min="1" step="any" required />
+          <button type="submit">Add Product</button>
+        </form>
+
+        <h3>Live Orders</h3>
+        <div id="adminOrdersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
